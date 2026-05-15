@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://vibecoding-cuc.example.com',
+  site: 'https://vibecodingcuc.com',
   vite: {
     plugins: [tailwindcss()],
   },

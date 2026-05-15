@@ -7,7 +7,7 @@ export const siteConfig = {
   name: "Vibe Coding CUC",
   tagline: "AI 时代的产品创造课",
   description: "面向大一非计算机专业学生的自然语言编程实践课程",
-  url: "https://vibecoding-cuc.example.com",
+  url: "https://vibecodingcuc.com",
 
   // Change this to switch the "本周课程" feature on the homepage.
   // Must match a course `id` in src/content/courses/*.md (use "01" - "08").
