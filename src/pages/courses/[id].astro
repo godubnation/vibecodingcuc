@@ -1,0 +1,137 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ResourceCard from "@/components/ResourceCard.astro";
+import TaskCard from "@/components/TaskCard.astro";
+import PromptBlock from "@/components/PromptBlock.astro";
+import PrevNextNav from "@/components/PrevNextNav.astro";
+import Icon from "@/components/Icon.astro";
+
+export async function getStaticPaths() {
+  const courses = (await getCollection("courses")).sort((a, b) =>
+    a.data.id.localeCompare(b.data.id)
+  );
+  return courses.map((course, idx) => ({
+    params: { id: course.data.id },
+    props: {
+      course,
+      prev: idx > 0 ? courses[idx - 1] : null,
+      next: idx < courses.length - 1 ? courses[idx + 1] : null,
+    },
+  }));
+}
+
+const { course, prev, next } = Astro.props;
+const { Content } = await render(course);
+const { data } = course;
+---
+
+<BaseLayout title={`第 ${data.id} 课 · ${data.title}`} description={data.motto}>
+  <article class="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16">
+    {/* Header */}
+    <header>
+      <div
+        class="inline-flex items-center gap-2 rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700"
+      >
+        <span class="font-mono">第 {data.id} 课</span>
+        <span class="text-brand-300">·</span>
+        <span>{data.duration}</span>
+      </div>
+      <h1
+        class="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl"
+      >
+        {data.title}
+      </h1>
+      <p
+        class="mt-4 border-l-4 border-brand-500 pl-4 text-lg text-slate-700 sm:text-xl"
+      >
+        <span class="text-brand-600">心法:</span>
+        {data.motto}
+      </p>
+    </header>
+
+    {/* Three resource entry cards */}
+    <section class="mt-10">
+      <div class="grid gap-4 md:grid-cols-3">
+        <ResourceCard
+          emoji="📊"
+          icon="presentation"
+          title="课程 PPT"
+          description="本节课的全部讲义内容,推荐课堂同步看。"
+          buttons={[
+            { label: "在线预览", href: data.ppt.preview, variant: "primary" },
+            { label: "网盘下载", href: data.ppt.download, variant: "secondary" },
+          ]}
+        />
+        <ResourceCard
+          emoji="📄"
+          icon="file-text"
+          title="教学文档"
+          description="完整的操作步骤、提示词和参考答案,飞书文档持续更新。"
+          buttons={[
+            { label: "打开飞书文档", href: data.docUrl, variant: "primary" },
+          ]}
+        />
+        <ResourceCard
+          emoji="📦"
+          icon="package"
+          title="素材包"
+          description="本节课需要的素材、模板、参考代码,一次性打包。"
+          buttons={[
+            { label: "网盘下载", href: data.materialsUrl, variant: "primary" },
+          ]}
+        />
+      </div>
+    </section>
+
+    {/* Tasks */}
+    <section class="mt-12">
+      <h2
+        class="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900"
+      >
+        <Icon name="layers" size={22} class="text-brand-600" />
+        本节任务
+      </h2>
+      <p class="mt-1 text-sm text-slate-500">
+        从基础到挑战三个层次,根据自己的节奏推进
+      </p>
+      <div class="mt-5 grid gap-4 md:grid-cols-3">
+        <TaskCard level="basic" content={data.tasks.basic} />
+        <TaskCard level="intermediate" content={data.tasks.intermediate} />
+        <TaskCard level="advanced" content={data.tasks.advanced} />
+      </div>
+    </section>
+
+    {/* Prompts */}
+    {
+      data.prompts.length > 0 && (
+        <section class="mt-12">
+          <h2 class="flex items-center gap-2 text-2xl font-semibold tracking-tight text-slate-900">
+            <Icon name="code" size={22} class="text-brand-600" />
+            提示词参考
+          </h2>
+          <p class="mt-1 text-sm text-slate-500">
+            点击右上角"复制"按钮即可一键拷贝到剪贴板
+          </p>
+          <div class="mt-5 space-y-4">
+            {data.prompts.map((p) => (
+              <PromptBlock title={p.title} content={p.content} />
+            ))}
+          </div>
+        </section>
+      )
+    }
+
+    {/* Optional markdown body */}
+    <div
+      class="prose mt-12 max-w-none prose-headings:tracking-tight prose-h2:text-2xl prose-h3:text-xl prose-a:text-brand-600 hover:prose-a:text-brand-700"
+    >
+      <Content />
+    </div>
+
+    <PrevNextNav
+      prev={prev ? { id: prev.data.id, title: prev.data.title } : null}
+      next={next ? { id: next.data.id, title: next.data.title } : null}
+    />
+  </article>
+</BaseLayout>

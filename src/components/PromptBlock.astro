@@ -1,0 +1,67 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  title: string;
+  content: string;
+  courseId?: string;
+  courseTitle?: string;
+}
+
+const { title, content, courseId, courseTitle } = Astro.props;
+---
+
+<div class="rounded-xl border border-slate-200 bg-white overflow-hidden">
+  <div
+    class="flex items-center justify-between gap-3 border-b border-slate-100 bg-slate-50/60 px-4 py-2.5"
+  >
+    <div class="min-w-0">
+      <h3 class="truncate text-sm font-semibold text-slate-800">{title}</h3>
+      {
+        courseId && courseTitle && (
+          <p class="mt-0.5 truncate text-xs text-slate-500">
+            第 {courseId} 课 · {courseTitle}
+          </p>
+        )
+      }
+    </div>
+    <button
+      type="button"
+      class="copy-btn inline-flex shrink-0 items-center gap-1.5 rounded-md border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-700 transition hover:bg-slate-50 hover:text-brand-700"
+      data-content={content}
+    >
+      <Icon name="copy" size={13} class="copy-icon" />
+      <Icon name="check" size={13} class="check-icon hidden text-emerald-600" />
+      <span class="copy-label">复制</span>
+    </button>
+  </div>
+  <pre
+    class="overflow-x-auto p-4 text-sm leading-relaxed text-slate-800 whitespace-pre-wrap font-mono"><code>{content}</code></pre>
+</div>
+
+<script>
+  // Wire up copy buttons (idempotent across multiple PromptBlock instances).
+  document.querySelectorAll<HTMLButtonElement>(".copy-btn").forEach((btn) => {
+    if (btn.dataset.bound) return;
+    btn.dataset.bound = "1";
+    btn.addEventListener("click", async () => {
+      const text = btn.dataset.content ?? "";
+      try {
+        await navigator.clipboard.writeText(text);
+        const label = btn.querySelector(".copy-label");
+        const copyIcon = btn.querySelector(".copy-icon");
+        const checkIcon = btn.querySelector(".check-icon");
+        if (label) label.textContent = "已复制";
+        copyIcon?.classList.add("hidden");
+        checkIcon?.classList.remove("hidden");
+        setTimeout(() => {
+          if (label) label.textContent = "复制";
+          copyIcon?.classList.remove("hidden");
+          checkIcon?.classList.add("hidden");
+        }, 1500);
+      } catch (e) {
+        console.error("Copy failed", e);
+      }
+    });
+  });
+</script>

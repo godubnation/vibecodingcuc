@@ -1,0 +1,50 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  level: "basic" | "intermediate" | "advanced";
+  content: string;
+}
+
+const { level, content } = Astro.props;
+
+const config = {
+  basic: {
+    label: "基础任务",
+    desc: "跟着步骤,完整体验一遍流程",
+    icon: "target",
+    classes: "border-emerald-200 bg-emerald-50/50",
+    pill: "bg-emerald-100 text-emerald-800",
+    iconClass: "text-emerald-600",
+  },
+  intermediate: {
+    label: "进阶任务",
+    desc: "在基础上自由发挥与改造",
+    icon: "zap",
+    classes: "border-amber-200 bg-amber-50/50",
+    pill: "bg-amber-100 text-amber-800",
+    iconClass: "text-amber-600",
+  },
+  advanced: {
+    label: "挑战任务",
+    desc: "突破舒适区,做出个性化作品",
+    icon: "rocket",
+    classes: "border-rose-200 bg-rose-50/50",
+    pill: "bg-rose-100 text-rose-800",
+    iconClass: "text-rose-600",
+  },
+}[level];
+---
+
+<div class:list={["rounded-xl border p-5", config.classes]}>
+  <div class="flex items-center gap-2">
+    <Icon name={config.icon} size={18} class={config.iconClass} />
+    <span
+      class:list={["rounded-full px-2.5 py-0.5 text-xs font-medium", config.pill]}
+    >
+      {config.label}
+    </span>
+  </div>
+  <p class="mt-1 text-xs text-slate-500">{config.desc}</p>
+  <p class="mt-3 text-sm leading-relaxed text-slate-800">{content}</p>
+</div>

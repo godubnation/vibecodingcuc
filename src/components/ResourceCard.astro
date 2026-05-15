@@ -1,0 +1,56 @@
+---
+import Icon from "./Icon.astro";
+
+interface ButtonLink {
+  label: string;
+  href: string;
+  variant?: "primary" | "secondary";
+}
+
+interface Props {
+  emoji: string;
+  icon: string;
+  title: string;
+  description: string;
+  buttons: ButtonLink[];
+}
+
+const { emoji, icon, title, description, buttons } = Astro.props;
+---
+
+<div
+  class="flex h-full flex-col rounded-xl border border-slate-200 bg-white p-6 transition hover:border-brand-300 hover:shadow-sm"
+>
+  <div class="flex items-center gap-3">
+    <span
+      class="inline-flex h-10 w-10 items-center justify-center rounded-lg bg-brand-50 text-brand-600"
+    >
+      <Icon name={icon} size={22} />
+    </span>
+    <div>
+      <div class="text-xs text-slate-500">{emoji}</div>
+      <h3 class="text-base font-semibold text-slate-900">{title}</h3>
+    </div>
+  </div>
+  <p class="mt-3 text-sm text-slate-600">{description}</p>
+  <div class="mt-auto flex flex-wrap gap-2 pt-5">
+    {
+      buttons.map((btn) => (
+        <a
+          href={btn.href}
+          target="_blank"
+          rel="noopener"
+          class:list={[
+            "inline-flex items-center gap-1.5 rounded-md px-3.5 py-2 text-sm font-medium transition",
+            btn.variant === "secondary"
+              ? "border border-slate-200 bg-white text-slate-700 hover:bg-slate-50"
+              : "bg-brand-600 text-white hover:bg-brand-700",
+          ]}
+        >
+          {btn.label}
+          <Icon name="external-link" size={14} />
+        </a>
+      ))
+    }
+  </div>
+</div>

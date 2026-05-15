@@ -1,0 +1,78 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import Icon from "@/components/Icon.astro";
+---
+
+<BaseLayout title="课程介绍" description="自然语言编程实践课程的定位、对象与目标">
+  <div class="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <header>
+      <p class="text-sm font-medium text-brand-600">课程介绍</p>
+      <h1
+        class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl"
+      >
+        自然语言编程实践 · Vibe Coding
+      </h1>
+      <p class="mt-4 text-lg text-slate-600">AI 时代的产品创造课。</p>
+    </header>
+
+    <div
+      class="prose prose-slate mt-10 max-w-none prose-headings:tracking-tight prose-h2:text-2xl prose-a:text-brand-600"
+    >
+      <h2>为什么开这门课</h2>
+      <p>
+        过去要做一个能跑的工具或网站,你需要先学几年编程。
+        现在不一样了。给 AI 说清楚你想要什么,它就能帮你写出来。
+        会"提需求"比会"写代码"更重要,会"调整"比会"从 0 写"更高效。
+      </p>
+      <p>
+        这门课不教语法、不背概念。我们直接做出 8 个能用的作品,
+        在做的过程中你会自然地理解 AI 编程的工作方式。
+      </p>
+
+      <h2>这门课适合谁</h2>
+      <ul>
+        <li>大一非计算机专业学生</li>
+        <li>没写过代码但想做点什么的人</li>
+        <li>不想"学编程"但想"做出东西"的人</li>
+        <li>想理解 AI 怎么改变工作方式的人</li>
+      </ul>
+
+      <h2>你会学到什么</h2>
+      <ul>
+        <li>用自然语言精确描述需求的能力</li>
+        <li>使用 AI 编程工具(Trae / Cursor / Claude Code)的实操能力</li>
+        <li>从 0 到 1 做出可分享的小作品(脚本、网站、自动化工具等)</li>
+        <li>判断 AI 输出好坏、给出反馈的工程直觉</li>
+      </ul>
+
+      <h2>课程节奏</h2>
+      <p>
+        8 周,每周一节,每节 4 学时。每节课配套:
+        PPT 讲义、详细教学文档(飞书)、素材包(网盘)、参考提示词。
+        课程中你会完成 8 个递进式的项目,从计算器到全栈应用,从工具脚本到一键自动化。
+      </p>
+
+      <h2>评价方式</h2>
+      <p>
+        以 Demo Day(第 8 课)的现场作品演示为主。
+        我们看重你做出了什么,而不是你"听懂"了多少。
+      </p>
+    </div>
+
+    <div class="mt-12 flex flex-wrap gap-3">
+      <a
+        href="/courses"
+        class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-700"
+      >
+        查看课程目录
+        <Icon name="arrow-right" size={16} />
+      </a>
+      <a
+        href="/resources"
+        class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
+      >
+        工具与资源
+      </a>
+    </div>
+  </div>
+</BaseLayout>

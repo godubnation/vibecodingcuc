@@ -1,0 +1,174 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import CourseCard from "@/components/CourseCard.astro";
+import Icon from "@/components/Icon.astro";
+import { siteConfig } from "@/config/site";
+
+const courses = (await getCollection("courses")).sort((a, b) =>
+  a.data.id.localeCompare(b.data.id)
+);
+const currentCourse = courses.find((c) => c.data.id === siteConfig.currentWeek);
+---
+
+<BaseLayout>
+  {/* Hero */}
+  <section class="relative overflow-hidden">
+    <div
+      class="absolute inset-0 -z-10 bg-gradient-to-b from-brand-50/60 to-transparent"
+    >
+    </div>
+    <div class="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 sm:pt-24 sm:pb-16">
+      <div
+        class="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-white/60 px-3 py-1 text-xs text-brand-700"
+      >
+        <Icon name="sparkles" size={14} />
+        中国传媒大学 · 自然语言编程实践
+      </div>
+      <h1
+        class="mt-5 text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl"
+      >
+        {siteConfig.name}
+      </h1>
+      <p class="mt-3 text-xl text-slate-600 sm:text-2xl">{siteConfig.tagline}</p>
+      <p class="mt-5 max-w-2xl text-base text-slate-600">
+        8 节课,从 0 到 1 用自然语言驱动 AI 做出属于你的产品。不需要编程基础,只要会描述你想要什么。
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a
+          href="/courses"
+          class="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-5 py-2.5 text-sm font-medium text-white transition hover:bg-brand-700"
+        >
+          浏览课程目录
+          <Icon name="arrow-right" size={16} />
+        </a>
+        <a
+          href="/about"
+          class="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+        >
+          课程介绍
+        </a>
+      </div>
+    </div>
+  </section>
+
+  {/* This week */}
+  {
+    currentCourse && (
+      <section class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="rounded-2xl border border-brand-200 bg-gradient-to-br from-brand-50 to-white p-6 shadow-sm sm:p-8">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="rounded-full bg-brand-600 px-2.5 py-1 text-xs font-medium text-white">
+              本周课程
+            </span>
+            <span class="text-xs text-slate-500">
+              第 {currentCourse.data.id} 课 · {currentCourse.data.duration}
+            </span>
+          </div>
+          <h2 class="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+            {currentCourse.data.title}
+          </h2>
+          <p class="mt-2 text-base text-brand-700">「{currentCourse.data.motto}」</p>
+          <div class="mt-6 flex flex-wrap gap-2">
+            <a
+              href={`/courses/${currentCourse.data.id}`}
+              class="inline-flex items-center gap-1.5 rounded-md bg-brand-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-brand-700"
+            >
+              进入本周课程
+              <Icon name="arrow-right" size={14} />
+            </a>
+            <a
+              href={currentCourse.data.ppt.preview}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <Icon name="eye" size={14} />
+              在线看 PPT
+            </a>
+            <a
+              href={currentCourse.data.docUrl}
+              target="_blank"
+              rel="noopener"
+              class="inline-flex items-center gap-1.5 rounded-md border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
+              <Icon name="file-text" size={14} />
+              飞书文档
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  {/* All courses grid */}
+  <section class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+    <div class="flex items-end justify-between">
+      <div>
+        <h2 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+          8 节课的旅程
+        </h2>
+        <p class="mt-2 text-sm text-slate-600">
+          每节课一个心法、一个项目、一次成功体验
+        </p>
+      </div>
+      <a
+        href="/courses"
+        class="hidden text-sm font-medium text-brand-600 hover:text-brand-700 sm:inline-flex sm:items-center sm:gap-1"
+      >
+        查看全部
+        <Icon name="arrow-right" size={14} />
+      </a>
+    </div>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        courses.map((c) => (
+          <CourseCard
+            id={c.data.id}
+            title={c.data.title}
+            motto={c.data.motto}
+            featured={c.data.id === siteConfig.currentWeek}
+          />
+        ))
+      }
+    </div>
+  </section>
+
+  {/* Philosophy */}
+  <section class="border-t border-slate-200 bg-white">
+    <div class="mx-auto max-w-6xl px-4 py-16 sm:px-6">
+      <h2 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
+        课程核心理念
+      </h2>
+      <div class="mt-8 grid gap-6 sm:grid-cols-3">
+        <div>
+          <Icon name="wand" size={28} class="text-brand-600" />
+          <h3 class="mt-3 text-base font-semibold text-slate-900">
+            不写代码,写意图
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            把"我想要什么"说清楚,比"我怎么实现"重要十倍。AI 是你的工程师,你是产品经理。
+          </p>
+        </div>
+        <div>
+          <Icon name="layers" size={28} class="text-brand-600" />
+          <h3 class="mt-3 text-base font-semibold text-slate-900">
+            从模板开始,而非从 0
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            站在巨人肩膀上加你的创意。修改一个能跑的项目,远比从空白页起步更高效。
+          </p>
+        </div>
+        <div>
+          <Icon name="rocket" size={28} class="text-brand-600" />
+          <h3 class="mt-3 text-base font-semibold text-slate-900">
+            做出来,而不是搞懂
+          </h3>
+          <p class="mt-2 text-sm leading-relaxed text-slate-600">
+            先把东西跑起来,在使用中理解原理。8 周后,你会有 8 个属于自己的作品。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
